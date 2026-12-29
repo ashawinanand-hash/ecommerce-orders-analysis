@@ -1,0 +1,247 @@
+{
+  "dataset": "Synthetic e-commerce orders (seed 42), 2025-01-01 to 2025-12-31",
+  "total_orders": 6000,
+  "total_revenue": 24068994,
+  "avg_order_value": 4011.5,
+  "median_order_value": 2264.0,
+  "return_rate_pct": 10.25,
+  "returned_orders": 615,
+  "avg_delivery_days": 3.88,
+  "top_category_by_revenue": "Electronics",
+  "top_city_by_revenue": "Delhi",
+  "top_payment_method": "UPI",
+  "peak_month_by_orders": "2025-12",
+  "peak_month_orders": 539,
+  "by_category": {
+    "Electronics": {
+      "orders": 1444,
+      "revenue": 14224206,
+      "avg_order_value": 9850.56,
+      "return_rate_pct": 8.93
+    },
+    "Home & Kitchen": {
+      "orders": 950,
+      "revenue": 3594929,
+      "avg_order_value": 3784.14,
+      "return_rate_pct": 8.95
+    },
+    "Fashion": {
+      "orders": 1365,
+      "revenue": 2823940,
+      "avg_order_value": 2068.82,
+      "return_rate_pct": 18.75
+    },
+    "Sports": {
+      "orders": 579,
+      "revenue": 1637428,
+      "avg_order_value": 2828.03,
+      "return_rate_pct": 10.02
+    },
+    "Beauty": {
+      "orders": 738,
+      "revenue": 948684,
+      "avg_order_value": 1285.48,
+      "return_rate_pct": 5.69
+    },
+    "Grocery": {
+      "orders": 517,
+      "revenue": 544004,
+      "avg_order_value": 1052.23,
+      "return_rate_pct": 4.64
+    },
+    "Books": {
+      "orders": 407,
+      "revenue": 295803,
+      "avg_order_value": 726.79,
+      "return_rate_pct": 5.16
+    }
+  },
+  "by_city": {
+    "Delhi": {
+      "orders": 948,
+      "revenue": 3990935,
+      "avg_order_value": 4209.85,
+      "return_rate_pct": 10.34
+    },
+    "Mumbai": {
+      "orders": 920,
+      "revenue": 3792349,
+      "avg_order_value": 4122.12,
+      "return_rate_pct": 9.78
+    },
+    "Bengaluru": {
+      "orders": 786,
+      "revenue": 2946162,
+      "avg_order_value": 3748.3,
+      "return_rate_pct": 10.43
+    },
+    "Hyderabad": {
+      "orders": 706,
+      "revenue": 2595860,
+      "avg_order_value": 3676.86,
+      "return_rate_pct": 9.49
+    },
+    "Chennai": {
+      "orders": 530,
+      "revenue": 2236671,
+      "avg_order_value": 4220.13,
+      "return_rate_pct": 8.87
+    },
+    "Pune": {
+      "orders": 514,
+      "revenue": 2214750,
+      "avg_order_value": 4308.85,
+      "return_rate_pct": 12.45
+    },
+    "Kolkata": {
+      "orders": 402,
+      "revenue": 1617718,
+      "avg_order_value": 4024.17,
+      "return_rate_pct": 11.94
+    },
+    "Ahmedabad": {
+      "orders": 421,
+      "revenue": 1608139,
+      "avg_order_value": 3819.81,
+      "return_rate_pct": 11.64
+    },
+    "Jaipur": {
+      "orders": 408,
+      "revenue": 1569085,
+      "avg_order_value": 3845.8,
+      "return_rate_pct": 10.05
+    },
+    "Lucknow": {
+      "orders": 365,
+      "revenue": 1497325,
+      "avg_order_value": 4102.26,
+      "return_rate_pct": 7.95
+    }
+  },
+  "by_payment_method": {
+    "UPI": {
+      "orders": 2252,
+      "revenue": 8858134,
+      "avg_order_value": 3933.45,
+      "return_rate_pct": 10.21
+    },
+    "Credit Card": {
+      "orders": 1073,
+      "revenue": 4610099,
+      "avg_order_value": 4296.46,
+      "return_rate_pct": 9.41
+    },
+    "Cash on Delivery": {
+      "orders": 966,
+      "revenue": 3732419,
+      "avg_order_value": 3863.79,
+      "return_rate_pct": 9.32
+    },
+    "Debit Card": {
+      "orders": 850,
+      "revenue": 3623783,
+      "avg_order_value": 4263.27,
+      "return_rate_pct": 11.41
+    },
+    "Net Banking": {
+      "orders": 436,
+      "revenue": 1668323,
+      "avg_order_value": 3826.43,
+      "return_rate_pct": 10.55
+    },
+    "Wallet": {
+      "orders": 423,
+      "revenue": 1576236,
+      "avg_order_value": 3726.33,
+      "return_rate_pct": 12.06
+    }
+  },
+  "monthly": {
+    "2025-01": {
+      "orders": 469,
+      "revenue": 1845316
+    },
+    "2025-02": {
+      "orders": 503,
+      "revenue": 2051168
+    },
+    "2025-03": {
+      "orders": 519,
+      "revenue": 2121063
+    },
+    "2025-04": {
+      "orders": 503,
+      "revenue": 2064572
+    },
+    "2025-05": {
+      "orders": 492,
+      "revenue": 1966027
+    },
+    "2025-06": {
+      "orders": 507,
+      "revenue": 2133563
+    },
+    "2025-07": {
+      "orders": 534,
+      "revenue": 2200558
+    },
+    "2025-08": {
+      "orders": 484,
+      "revenue": 1912560
+    },
+    "2025-09": {
+      "orders": 467,
+      "revenue": 1999960
+    },
+    "2025-10": {
+      "orders": 518,
+      "revenue": 2129106
+    },
+    "2025-11": {
+      "orders": 465,
+      "revenue": 1554233
+    },
+    "2025-12": {
+      "orders": 539,
+      "revenue": 2090868
+    }
+  },
+  "return_rate_by_delivery_days": {
+    "1": {
+      "orders": 429,
+      "return_rate_pct": 10.02
+    },
+    "2": {
+      "orders": 774,
+      "return_rate_pct": 8.27
+    },
+    "3": {
+      "orders": 1286,
+      "return_rate_pct": 10.26
+    },
+    "4": {
+      "orders": 1444,
+      "return_rate_pct": 9.21
+    },
+    "5": {
+      "orders": 1116,
+      "return_rate_pct": 11.2
+    },
+    "6": {
+      "orders": 645,
+      "return_rate_pct": 9.15
+    },
+    "7": {
+      "orders": 244,
+      "return_rate_pct": 18.85
+    },
+    "8": {
+      "orders": 56,
+      "return_rate_pct": 19.64
+    },
+    "9": {
+      "orders": 6,
+      "return_rate_pct": 33.33
+    }
+  }
+}
