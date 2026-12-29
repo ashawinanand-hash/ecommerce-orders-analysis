@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-commerce Orders Analysis Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:#f1f5f9;color:#1e293b;padding:24px}
+  .wrap{max-width:1180px;margin:0 auto}
+  header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:16px;padding:28px 32px;margin-bottom:20px}
+  header h1{font-size:28px;margin-bottom:6px}
+  header p{opacity:.88;font-size:14px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
+  .card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.07);border-top:4px solid #2563eb}
+  .card .label{font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:.05em}
+  .card .value{font-size:25px;font-weight:700;color:#1e3a8a;margin-top:5px}
+  .card .sub{font-size:12px;color:#94a3b8;margin-top:3px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .panel{background:#fff;border-radius:14px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+  .panel h2{font-size:16px;color:#1e3a8a;margin-bottom:12px}
+  .wide{grid-column:1/-1}
+  footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:20px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}header h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>🛒 E-commerce Orders Analysis</h1>
+  <p>6,000 orders • 10 cities • 7 categories • Jan–Dec 2025 • Synthetic dataset (seed 42) for academic analysis</p>
+</header>
+<section class="kpis">
+  <div class="card"><div class="label">Total Orders</div><div class="value">6,000</div><div class="sub">in 2025</div></div>
+  <div class="card"><div class="label">Total Revenue</div><div class="value">₹2.41 Cr</div><div class="sub">₹24,068,994</div></div>
+  <div class="card"><div class="label">Avg Order Value</div><div class="value">₹4,011.5</div><div class="sub">Median ₹2,264</div></div>
+  <div class="card"><div class="label">Return Rate</div><div class="value">10.25%</div><div class="sub">615 orders returned</div></div>
+  <div class="card"><div class="label">Avg Delivery</div><div class="value">3.88 days</div><div class="sub">Peak month: 2025-12 (539 orders)</div></div>
+  <div class="card"><div class="label">Top Category</div><div class="value">Electronics</div><div class="sub">59.10% of revenue • Top city: Delhi</div></div>
+</section>
+<section class="grid">
+  <div class="panel"><h2>Revenue by Category (₹ lakh)</h2><canvas id="catChart"></canvas></div>
+  <div class="panel"><h2>Return Rate by Category (%)</h2><canvas id="retChart"></canvas></div>
+  <div class="panel wide"><h2>Monthly Orders &amp; Revenue, 2025</h2><canvas id="monthChart"></canvas></div>
+  <div class="panel"><h2>Orders by City</h2><canvas id="cityChart"></canvas></div>
+  <div class="panel"><h2>Orders by Payment Method</h2><canvas id="payChart"></canvas></div>
+</section>
+<footer>E-commerce Orders Analysis • Ashwin, ABES B.Tech 2nd Year • Synthetic data — method demonstration, not real market figures</footer>
+</div>
+<script>
+const D = {"categoryLabels": ["Electronics", "Home & Kitchen", "Fashion", "Sports", "Beauty", "Grocery", "Books"], "categoryRevenue": [142.24, 35.95, 28.24, 16.37, 9.49, 5.44, 2.96], "categoryReturn": [8.93, 8.95, 18.75, 10.02, 5.69, 4.64, 5.16], "cityLabels": ["Delhi", "Mumbai", "Bengaluru", "Hyderabad", "Chennai", "Pune", "Kolkata", "Ahmedabad", "Jaipur", "Lucknow"], "cityOrders": [948, 920, 786, 706, 530, 514, 402, 421, 408, 365], "payLabels": ["UPI", "Credit Card", "Cash on Delivery", "Debit Card", "Net Banking", "Wallet"], "payOrders": [2252, 1073, 966, 850, 436, 423], "months": ["2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12"], "monthlyOrders": [469, 503, 519, 503, 492, 507, 534, 484, 467, 518, 465, 539], "monthlyRevenue": [18.45, 20.51, 21.21, 20.65, 19.66, 21.34, 22.01, 19.13, 20.0, 21.29, 15.54, 20.91]};
+const BLUE='#2563eb', ORANGE='#e76f51', TEAL='#2a9d8f';
+new Chart(document.getElementById('catChart'),{type:'bar',data:{labels:D.categoryLabels,datasets:[{label:'Revenue (₹ lakh)',data:D.categoryRevenue,backgroundColor:BLUE,borderRadius:6}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}});
+new Chart(document.getElementById('retChart'),{type:'bar',data:{labels:D.categoryLabels,datasets:[{label:'Return rate %',data:D.categoryReturn,backgroundColor:ORANGE,borderRadius:6}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true}}}});
+new Chart(document.getElementById('monthChart'),{type:'line',data:{labels:D.months,datasets:[{label:'Orders',data:D.monthlyOrders,borderColor:BLUE,backgroundColor:BLUE,tension:.3,yAxisID:'y'},{label:'Revenue (₹ lakh)',data:D.monthlyRevenue,borderColor:ORANGE,backgroundColor:ORANGE,tension:.3,yAxisID:'y1'}]},options:{scales:{y:{beginAtZero:false,title:{display:true,text:'Orders'}},y1:{position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'₹ lakh'}}}}});
+new Chart(document.getElementById('cityChart'),{type:'bar',data:{labels:D.cityLabels,datasets:[{label:'Orders',data:D.cityOrders,backgroundColor:TEAL,borderRadius:6}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}});
+new Chart(document.getElementById('payChart'),{type:'doughnut',data:{labels:D.payLabels,datasets:[{data:D.payOrders,backgroundColor:['#2563eb','#2a9d8f','#f4a261','#e76f51','#6a4c93','#94a3b8']}]},options:{plugins:{legend:{position:'bottom'}}}});
+</script>
+</body>
+</html>
